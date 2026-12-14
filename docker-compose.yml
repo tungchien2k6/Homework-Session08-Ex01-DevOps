@@ -1,0 +1,16 @@
+services:
+  github-runner:
+    image: myoung34/github-runner:latest
+    container_name: quickbite-github-runner
+    restart: unless-stopped
+    environment:
+      REPO_URL: https://github.com/tungchien2k6/project-demo
+      RUNNER_NAME: ec2-quickbite-runner
+      ACCESS_TOKEN: ${ACCESS_TOKEN}
+      RUNNER_WORKDIR: /tmp/runner/work
+      LABELS: self-hosted,linux,x64
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./runner-work:/tmp/runner/work
+    group_add:
+      - "988"
